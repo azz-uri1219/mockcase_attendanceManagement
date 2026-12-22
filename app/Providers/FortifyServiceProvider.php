@@ -36,7 +36,11 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
         Fortify::loginView(function () {
-            return view('admin.admin-login');
+            return view('user.user-login');
+        });
+
+        Fortify::registerView(function () {
+            return view('user.register');
         });
 
         RateLimiter::for('login', function (Request $request) {
